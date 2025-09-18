@@ -1,5 +1,4 @@
 import { DataTypes } from "sequelize";
-import sequelize from "./db.js";
 import User from "./user.model.js";
 
 const Teacher = User.init(
@@ -14,7 +13,6 @@ const Teacher = User.init(
     },
   },
   {
-    sequelize,
     scopes: {
       defaultScope: {
         where: {

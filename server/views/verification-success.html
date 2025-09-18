@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ยืนยันอีเมลสำเร็จ - การแข่งขันวันวิทยาศาสตร์</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: "Sarabun", sans-serif;
+        background: linear-gradient(-45deg, #1a237e, #0d47a1, #3949ab, #1976d2);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 20px;
+        padding: 50px 40px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        max-width: 600px;
+        width: 90%;
+        animation: fadeIn 1s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        color: #1a237e;
+        font-size: 2.7em;
+        margin-bottom: 20px;
+      }
+
+      .success-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 30px;
+      }
+
+      .success-icon svg {
+        width: 100%;
+        height: 100%;
+        fill: #4caf50;
+        animation: popIn 0.6s ease;
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      p {
+        color: #424242;
+        font-size: 1.2em;
+        line-height: 1.6;
+        margin-bottom: 35px;
+      }
+
+      .button {
+        display: inline-block;
+        background: #1a237e;
+        color: white;
+        padding: 15px 45px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 1.15em;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .button:hover {
+        background: #0d47a1;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="success-icon">
+        <!-- ใช้ SVG สำหรับไอคอน -->
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="32" fill="#4caf50"/>
+          <polyline points="18 34 28 44 46 24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>ยืนยันอีเมลสำเร็จ!</h1>
+      <p>
+        ขอบคุณที่ลงทะเบียนเข้าร่วมการแข่งขันวันวิทยาศาสตร์<br />
+        ตอนนี้ท่านสามารถเข้าสู่ระบบและเริ่มใช้งานได้ทันที
+      </p>
+      <a href="http://localhost:5173/login" class="button">เข้าสู่ระบบ</a>
+    </div>
+  </body>
+</html>

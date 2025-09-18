@@ -4,8 +4,8 @@ import sequelize from "./db.js";
 const VerificationToken = sequelize.define("verificationToken", {
   id: {
     type: DataTypes.INTEGER,
-    allowNull: false,
     primaryKey: true,
+    autoIncrement: true,
   },
   token: {
     type: DataTypes.STRING,
@@ -15,12 +15,12 @@ const VerificationToken = sequelize.define("verificationToken", {
   userId: {
     type: DataTypes.INTEGER,
     allowNull: false,
-    reference: {
-      model: "users",
+    references: {
+      model: "user",
       key: "id",
     },
   },
-  expiresAt: {
+  expiredAt: {
     type: DataTypes.DATE,
     allowNull: false,
   },

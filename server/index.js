@@ -8,7 +8,7 @@ const FRONTEND_URL = process.env.FRONTEND_URL;
 import cors from "cors";
 import activityRouter from "./routers/activity.router.js";
 import authRouter from "./routers/auth.router.js";
-import authJwt from "./middleware/authJwt.js";
+
 app.use(
   cors({
     origin: ["http://localhost:5173", "127.0.0.1:5173", FRONTEND_URL],
@@ -27,11 +27,11 @@ const initDatabase = async () => {
     await db.sequelize.authenticate();
     console.log("Database connection established successfully");
     if (NODE_ENV === "development") {
-      await db.sequelize.sync({ alter: true });
+      await db.sequelize.sync({ force: true });
       console.log("database Synced in development");
     }
   } catch (error) {
-    console.error("Unable to connect to datavase", error);
+    console.error("Unable to connect to database", error);
   }
 };
 initDatabase();
@@ -52,7 +52,7 @@ app.get("/", (req, res) => {
 });
 
 //use routers
-app.use("/api/v1/restaurants", activityRouter);
+app.use("/api/v1/activities", activityRouter);
 app.use("/api/v1/auth", authRouter);
 
 app.listen(PORT, () => {

@@ -1,9 +1,9 @@
 import db from "../models/index.js";
-import authConfig from "../config/auth.config.js";
-import jwt from "jsonwebtoken";
+
 const User = db.User;
 import crypto from "crypto";
 import { sendVerificationEmail } from "../utils/email.js";
+import path from "path";
 
 //Register
 const signUp = async (req, res) => {
@@ -43,6 +43,7 @@ const signUp = async (req, res) => {
       email: email,
       password: password,
       type: type,
+      isVerified: false,
     };
     if (type === "teacher") {
       userData.school = school;
@@ -90,8 +91,50 @@ const signUp = async (req, res) => {
     });
   }
 };
+
+const verifyEmail = async (req, res) => {
+  const { token } = req.params;
+  if (!token) {
+    return res.status(400).send({ message: "Token is missing" });
+  }
+
+  try {
+    const verificationToken = await db.VerificationToken.findOne({
+      where: { token },
+    });
+    if (!verificationToken) {
+      return res.status(404).send({ message: "Invalid verification token" });
+    }
+    //Check if token is expired
+    if (new Date() > verificationToken.expiredAt) {
+      await verificationToken.destroy();
+      return res
+        .status(400)
+        .send({ message: "Verification token has expired" });
+    }
+    const user = await User.findByPk(verificationToken.userId);
+    if (!user) {
+      return res.status(400).send({ message: "User not found" });
+    }
+    await user.update({ isVerified: true });
+    await verificationToken.destroy();
+    //return web view
+    const htmlPath = path.join(
+      process.cwd(),
+      "views",
+      "verification-success.html"
+    );
+    res.sendFile(htmlPath);
+  } catch (error) {
+    return res.status(500).send({
+      message: error.message || "Some error occurred while verifying the user",
+    });
+  }
+};
+
 const authController = {
   signUp,
+  verifyEmail,
 };
 
 export default authController;

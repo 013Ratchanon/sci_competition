@@ -2,7 +2,8 @@ import db from "../models/index.js";
 import authConfig from "../config/auth.config.js";
 import jwt from "jsonwebtoken";
 const User = db.User;
-import crypto from "cryto";
+import crypto from "crypto";
+import { sendVerificationEmail } from "../utils/email.js";
 
 //Register
 const signUp = async (req, res) => {
@@ -21,7 +22,7 @@ const signUp = async (req, res) => {
         message: "Invalid user Type. Must be admin, teacher or judge !",
       });
     }
-    if (type === "teacher" && (school || !phone)) {
+    if (type === "teacher" && (!school || !phone)) {
       return res
         .status(400)
         .send({ message: "School and Phone are required for teacher!" });
@@ -60,7 +61,14 @@ const signUp = async (req, res) => {
           userId: user.id,
           expiredAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
         });
-      } catch (error) {}
+        console.log("Verification token created", verification);
+
+        //TODO Send verification email
+        await sendVerificationEmail(user.email, token, user.name);
+        console.log("Verification email sent successfully!");
+      } catch (error) {
+        console.error("Error sending verification email", error);
+      }
     }
 
     res.status(201).send({
@@ -81,6 +89,9 @@ const signUp = async (req, res) => {
       message: error.message || "Some error occurred while creating the user",
     });
   }
+};
+const authController = {
+  signUp,
 };
 
 export default authController;

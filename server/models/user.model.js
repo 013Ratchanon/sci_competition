@@ -37,7 +37,7 @@ const User = sequelize.define(
     },
   },
   {
-    hool: {
+    hooks: {
       beforeCreate: async (user) => {
         if (user.password) {
           const salt = await bcrypt.genSalt(10);
@@ -54,7 +54,7 @@ const User = sequelize.define(
   }
 );
 
-user.prototype.comparePassword = async function (candidatePassword) {
+User.prototype.comparePassword = async function (candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };
 

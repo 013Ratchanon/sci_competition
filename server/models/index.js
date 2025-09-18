@@ -19,7 +19,7 @@ db.Judge = Judge;
 db.VerificationToken = VerificationToken;
 
 //Association
-db.VerificationToken.belongTO(db.User, { foreigKey: "userId" });
-db.User.belongTO(db.VerificationToken, { foreigKey: "userId" });
+db.VerificationToken.belongsTo(db.User, { foreigKey: "userId" });
+db.User.belongsTo(db.VerificationToken, { foreigKey: "userId" });
 
 export default db;

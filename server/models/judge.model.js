@@ -1,8 +1,10 @@
 import User from "./user.model.js";
+import sequelize from "./db.js";
 
 const Judge = User.init(
   {},
   {
+    sequelize,
     scopes: {
       defaultScope: {
         where: {
@@ -12,7 +14,7 @@ const Judge = User.init(
     },
   },
   {
-    hook: {
+    hooks: {
       beforeCreate: (Judge) => {
         Judge.type = "Judge";
       },

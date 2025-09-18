@@ -3,8 +3,8 @@ import sequelize from "./db.js";
 
 const Activity = sequelize.define("activity", {
   id: {
-    type: DateTypes.INTEGER,
-    primarKey: true,
+    type: DataTypes.INTEGER,
+    primaryKey: true,
     autoIncrement: true,
   },
   name: {

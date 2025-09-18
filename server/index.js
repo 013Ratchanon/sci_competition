@@ -2,6 +2,7 @@ import express from "express";
 const app = express();
 import dotenv from "dotenv";
 dotenv.config();
+const NODE_ENV = process.env.NODE_ENV || "development";
 const PORT = process.env.PORT || 5000;
 const FRONTEND_URL = process.env.FRONTEND_URL;
 import cors from "cors";
@@ -21,7 +22,19 @@ app.use(express.urlencoded({ extended: true }));
 
 import db from "./models/index.js";
 
-const role = db.Role;
+const initDatabase = async () => {
+  try {
+    await db.sequelize.authenticate();
+    console.log("Database connection established successfully");
+    if (NODE_ENV === "development") {
+      await db.sequelize.sync({ alter: true });
+      console.log("database Synced in development");
+    }
+  } catch (error) {
+    console.error("Unable to connect to datavase", error);
+  }
+};
+initDatabase();
 
 // db.sequelize.sync({ force: true }).then(() => {
 //   innitRole();
@@ -35,7 +48,7 @@ const role = db.Role;
 // };
 
 app.get("/", (req, res) => {
-  res.send("Restaurant Restful API ");
+  res.send(" Restful API ");
 });
 
 //use routers

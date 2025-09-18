@@ -1,18 +1,20 @@
-import { Datatype } from "sequelize";
+import { DataTypes } from "sequelize";
+import sequelize from "./db.js";
 import User from "./user.model.js";
 
 const Teacher = User.init(
   {
     school: {
-      type: Datatype.STRING,
+      type: DataTypes.STRING,
       allowNull: false,
     },
     phone: {
-      type: Datatype.STRING,
+      type: DataTypes.STRING,
       allowNull: false,
     },
   },
   {
+    sequelize,
     scopes: {
       defaultScope: {
         where: {
@@ -20,13 +22,12 @@ const Teacher = User.init(
         },
       },
     },
-  },
-  {
-    hook: {
+    hooks: {
       beforeCreate: (teacher) => {
         teacher.type = "teacher";
       },
     },
   }
 );
+
 export default Teacher;

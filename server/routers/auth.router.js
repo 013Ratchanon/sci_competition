@@ -8,6 +8,6 @@ router.post("/signup", authController.signUp);
 router.get("/verify/:token", authController.verifyEmail);
 
 //GET http://localhost:500/api/v1/auth/signup
-// router.post("/signin", authController.signIn);
+router.post("/signin", authController.signIn);
 
 export default router;

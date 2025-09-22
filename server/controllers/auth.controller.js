@@ -1,4 +1,6 @@
 import db from "../models/index.js";
+import jwt from "jsonwebtoken";
+import authConfig from "../config/auth.config.js";
 
 const User = db.User;
 import crypto from "crypto";
@@ -132,9 +134,71 @@ const verifyEmail = async (req, res) => {
   }
 };
 
+const signIn = async (req, res) => {
+  const { email, password } = req.body;
+  try {
+    if (!email || !password) {
+      return res
+        .status(400)
+        .send({ message: "Email and password are required!" });
+    }
+
+    const user = await User.findOne({ where: { email } });
+
+    if (!user) {
+      return res.status(404).send({ message: "User not found!" });
+    }
+    const PasswordValid = await user.comparePassword(password);
+    if (!PasswordValid) {
+      return res.status(401).send({ message: "Invalid Password!" });
+    }
+    if (user.type === "teacher" && !user.isVerified) {
+      return res.status(403).send({
+        message: "Please verify your email to activate your account!",
+      });
+    }
+
+    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
+      expiresIn: 24 * 60 * 60 * 1000, // 24 hours
+    });
+    // const userData = {
+    //   id: user.id,
+    //   name: user.name,
+    //   email: user.email,
+    //   type: user.type,
+    // };
+    // if (user.type === "teacher") {
+    //   userData.isVerified = user.isVerified;
+    //   userData.school = user.school;
+    //   userData.phone = user.phone;
+    // }
+    //condition ? (true)  : (false)
+    return res.status(200).send({
+      message: "Login successful!",
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        type: user.type,
+        ...(user.type === "teacher" && {
+          isVerified: user.isVerified,
+          school: user.school,
+          phone: user.phone,
+        }),
+      },
+      accessToken: token,
+    });
+  } catch (error) {
+    return res.status(500).send({
+      message: error.message || "Some error occurred while loggning in",
+    });
+  }
+};
+
 const authController = {
   signUp,
   verifyEmail,
+  signIn,
 };
 
 export default authController;

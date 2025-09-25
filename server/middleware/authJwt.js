@@ -13,42 +13,66 @@ const verifyToken = (req, res, next) => {
     if (err) {
       return res.status(401).send({ message: "Unauthorized!" });
     }
-    req.username = decoded.username;
+    req.userId = decoded.id;
     next(); // ต้องมี
   });
 };
 
 const isAdmin = (req, res, next) => {
-  User.findByPk(req.username).then((user) => {
-    user.getRoles().then((roles) => {
-      for (let i = 0; i < roles.length; i++) {
-        if (roles[i].name === "admin") {
-          next();
-          return;
-        }
+  try {
+    User.findByPk(req.userId).then((user) => {
+      if (!user) {
+        return res.status(404).send({ message: "User not found!" });
+      }
+      if (user.type === "admin") {
+        next();
+        return;
       }
       return res
         .status(401)
         .send({ message: "Unauthorized access, require admin role!" });
     });
-  });
+  } catch (error) {
+    return res.status(500).send({ message: error.message });
+  }
 };
 
-const isManager = (req, res, next) => {
-  User.findByPk(req.username).then((user) => {
-    user.getRoles().then((roles) => {
-      for (let i = 0; i < roles.length; i++) {
-        if (roles[i].name === "admin" || roles[i].name === "manager") {
-          next();
-          return;
-        }
+const isTeacher = (req, res, next) => {
+  try {
+    User.findByPk(req.userId).then((user) => {
+      if (!user) {
+        return res.status(404).send({ message: "User not found!" });
+      }
+      if (user.type === "teacher") {
+        next();
+        return;
       }
       return res
         .status(401)
-        .send({ message: "Unauthorized access, require admin role!" });
+        .send({ message: "Unauthorized access, require teacher role!" });
     });
-  });
+  } catch (error) {
+    return res.status(500).send({ message: error.message });
+  }
 };
 
-const authJwt = { verifyToken, isAdmin, isManager };
+const isJudge = (req, res, next) => {
+  try {
+    User.findByPk(req.userId).then((user) => {
+      if (!user) {
+        return res.status(404).send({ message: "User not found!" });
+      }
+      if (user.type === "judge") {
+        next();
+        return;
+      }
+      return res
+        .status(401)
+        .send({ message: "Unauthorized access, require judge role!" });
+    });
+  } catch (error) {
+    return res.status(500).send({ message: error.message });
+  }
+};
+const authJwt = { verifyToken, isAdmin, isTeacher, isJudge };
 export default authJwt;

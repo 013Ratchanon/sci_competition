@@ -1,80 +1,38 @@
 import React from "react";
+import { Link } from "react-router";
 
 const Home = () => {
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "linear-gradient(120deg, #d3d3d3 0%, #757575 100%)",
-      }}
-    >
-      <div
-        style={{
-          background: "#222",
-          padding: "2.5rem 2rem",
-          borderRadius: "1.5rem",
-          boxShadow: "0 8px 32px rgba(44,62,80,0.25)",
-          width: "100%",
-          maxWidth: 500,
-          textAlign: "center",
-        }}
-      >
-        <h1
-          style={{
-            fontSize: "2.5rem",
-            fontWeight: 800,
-            color: "#bdbdbd",
-            marginBottom: "1rem",
-            letterSpacing: "1px",
-          }}
-        >
-          🧑‍🔬 SCI Competition 🏆
+    <div className="min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-gray-100 to-gray-300 px-4 py-12">
+      <div className="max-w-3xl text-center bg-white p-8 rounded-lg shadow-lg">
+        <h1 className="text-4xl font-bold text-gray-800 mb-4">
+          🎉 ยินดีต้อนรับสู่ระบบจัดการกิจกรรมวันวิทยาศาสตร์
         </h1>
-        <p
-          style={{ fontSize: "1.2rem", color: "#e0e0e0", marginBottom: "2rem" }}
-        >
-          👋 ยินดีต้อนรับสู่ระบบการแข่งขันวิทยาศาสตร์
-          <br />
-          สมัครสมาชิก เข้าสู่ระบบ และติดตามกิจกรรมล่าสุดได้ที่นี่! 🚀
+        <p className="text-lg text-gray-600 mb-8">
+          ระบบนี้ช่วยให้คุณสามารถเพิ่ม จัดการ และเข้าร่วมกิจกรรมต่าง ๆ
+          ที่จัดโดยมหาวิทยาลัยราชภัฏนครปฐม ได้อย่างสะดวกและรวดเร็ว
         </p>
-        <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
-          <a
-            href="/login"
-            style={{
-              padding: ".75rem 2rem",
-              borderRadius: ".5rem",
-              background: "#444",
-              color: "#fff",
-              fontWeight: 600,
-              fontSize: "1.1rem",
-              textDecoration: "none",
-              boxShadow: "0 2px 8px rgba(44,62,80,0.20)",
-              transition: "background .2s",
-            }}
+
+        <div className="flex flex-col sm:flex-row justify-center gap-4">
+          <Link
+            to="/activities"
+            className="btn btn-primary btn-lg w-full sm:w-auto"
           >
-            🔑 เข้าสู่ระบบ
-          </a>
-          <a
-            href="/register"
-            style={{
-              padding: ".75rem 2rem",
-              borderRadius: ".5rem",
-              background: "#757575",
-              color: "#fff",
-              fontWeight: 600,
-              fontSize: "1.1rem",
-              textDecoration: "none",
-              boxShadow: "0 2px 8px rgba(44,62,80,0.20)",
-              transition: "background .2s",
-            }}
+            🔍 ดูกิจกรรมทั้งหมด
+          </Link>
+
+          <Link
+            to="/addactivity"
+            className="btn btn-secondary btn-lg w-full sm:w-auto"
           >
-            📝 สมัครสมาชิก
-          </a>
+            ➕ เพิ่มกิจกรรมใหม่
+          </Link>
         </div>
       </div>
+
+      <p className="mt-12 text-sm text-gray-500">
+        © 2025 Nakhon Pathom Rajabhat University - Science Day
+      </p>
     </div>
   );
 };

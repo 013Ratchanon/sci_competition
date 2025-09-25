@@ -1,25 +1,38 @@
 import React from "react";
 import { useAuthContext } from "../context/AuthContext";
 import Userprofile from "./Userprofile";
+
+const menuItems = [
+  { name: "🆕 New!", url: "/add" },
+  { name: "Activities", url: "/activities" },
+  { name: "AddActivity", url: "/addactivity" },
+  { name: "ℹ️ About Us", url: "/" },
+];
+
+const linkStyle = {
+  color: "#bdbdbd",
+  fontWeight: 600,
+  fontSize: "1.1rem",
+  textDecoration: "none",
+  padding: "0.5rem 1rem",
+  borderRadius: "0.5rem",
+  display: "inline-block",
+  transition: "background .2s, color .2s",
+};
+
 const NavBar = () => {
   const { user } = useAuthContext();
-  // const hasAdminAccess =
-  //   user?.roles?.includes("ROLES_ADMIN") ||
-  //   user?.roles?.includes("ROLES_MODERATOR");
-  const menuItem = [
-    {
-      name: "🆕 New!",
-      url: "/add",
-    },
-    {
-      name: "🔍 Search",
-      url: "/",
-    },
-    {
-      name: "ℹ️ About Us",
-      url: "/",
-    },
-  ];
+
+  const handleMouseOver = (e) => {
+    e.currentTarget.style.background = "#616161";
+    e.currentTarget.style.color = "#fff";
+  };
+
+  const handleMouseOut = (e) => {
+    e.currentTarget.style.background = "transparent";
+    e.currentTarget.style.color = "#bdbdbd";
+  };
+
   return (
     <nav
       style={{
@@ -37,13 +50,11 @@ const NavBar = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          width: "100%",
-          maxWidth: "100vw",
           padding: "0 2rem",
+          maxWidth: "100vw",
           boxSizing: "border-box",
         }}
       >
-        {/* Logo */}
         <a
           href="/"
           style={{
@@ -57,7 +68,7 @@ const NavBar = () => {
         >
           🚀 SCI COM
         </a>
-        {/* Menu */}
+
         <ul
           style={{
             display: "flex",
@@ -69,35 +80,20 @@ const NavBar = () => {
             justifyContent: "flex-start",
           }}
         >
-          {menuItem.map((item, i) => (
+          {menuItems.map(({ name, url }, i) => (
             <li key={i}>
               <a
-                href={item.url}
-                style={{
-                  color: "#bdbdbd",
-                  fontWeight: 600,
-                  fontSize: "1.1rem",
-                  textDecoration: "none",
-                  padding: "0.5rem 1rem",
-                  borderRadius: "0.5rem",
-                  transition: "background .2s, color .2s",
-                  display: "inline-block",
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.background = "#616161";
-                  e.currentTarget.style.color = "#fff";
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.color = "#bdbdbd";
-                }}
+                href={url}
+                style={linkStyle}
+                onMouseOver={handleMouseOver}
+                onMouseOut={handleMouseOut}
               >
-                {item.name}
+                {name}
               </a>
             </li>
           ))}
         </ul>
-        {/* User/Profile/Buttons */}
+
         <div
           style={{
             display: "flex",
@@ -114,16 +110,10 @@ const NavBar = () => {
               <a
                 href="/Register"
                 style={{
-                  padding: "0.5rem 1.2rem",
-                  borderRadius: "0.5rem",
+                  ...linkStyle,
                   background: "#616161",
-                  color: "#fff",
-                  fontWeight: 600,
-                  fontSize: "1rem",
-                  textDecoration: "none",
                   border: "none",
                   boxShadow: "0 2px 8px rgba(44,62,80,0.10)",
-                  transition: "background .2s",
                 }}
               >
                 📝 Register
@@ -131,16 +121,10 @@ const NavBar = () => {
               <a
                 href="/Login"
                 style={{
-                  padding: "0.5rem 1.2rem",
-                  borderRadius: "0.5rem",
+                  ...linkStyle,
                   background: "#444",
-                  color: "#fff",
-                  fontWeight: 600,
-                  fontSize: "1rem",
-                  textDecoration: "none",
                   border: "none",
                   boxShadow: "0 2px 8px rgba(44,62,80,0.10)",
-                  transition: "background .2s",
                 }}
               >
                 🔑 Login

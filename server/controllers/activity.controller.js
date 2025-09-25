@@ -134,10 +134,10 @@ activityController.update = async (req, res) => {
     }
   )
     .then((num) => {
-      if (num[0] === 1) {
-        res.send({ message: "Activity update successfully!" });
+      if (num) {
+        res.status(200).send({ message: "Activity update successfully!" });
       } else {
-        res.status(400).send({
+        res.status(404).send({
           message:
             "Cannot update Activity with id" +
             id +
@@ -196,7 +196,10 @@ activityController.searchActivity = async (req, res) => {
   }
   try {
     const activities = await Activity.findAll({ where: whereClause });
-    res.status(200).json(activities);
+    res
+      .status(200)
+      .send({ message: "Delete activity Successfully " })
+      .json(activities);
   } catch (error) {
     res
       .status(500)

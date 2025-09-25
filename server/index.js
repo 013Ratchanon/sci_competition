@@ -27,7 +27,7 @@ const initDatabase = async () => {
     await db.sequelize.authenticate();
     console.log("Database connection established successfully");
     if (NODE_ENV === "development") {
-      await db.sequelize.sync({ force: true });
+      await db.sequelize.sync({ force: false });
       console.log("database Synced in development");
     }
   } catch (error) {
